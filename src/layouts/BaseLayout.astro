@@ -1,0 +1,49 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  theme?: 'classic' | 'graphite' | 'sage';
+}
+
+const {
+  title = 'miles1150',
+  description = 'Personal blog hosted with GitHub Pages',
+  theme = 'classic',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+  </head>
+  <body class={`theme-${theme}`}>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="miles1150 home">
+        <img src="/favicon.svg" alt="" width="32" height="32" />
+        <span>miles1150</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/">文章</a>
+        <a href="/about/">关于</a>
+        <a href="https://github.com/miles1150/miles1150.github.io">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <p>© {new Date().getFullYear()} miles1150</p>
+      <p>Built with Astro and GitHub Pages.</p>
+    </footer>
+  </body>
+</html>

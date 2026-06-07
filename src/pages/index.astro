@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const posts = Object.values(
+  import.meta.glob('./blog/*.md', { eager: true })
+)
+  .map((post: any) => ({
+    url: post.url,
+    ...post.frontmatter,
+  }))
+  .sort(
+    (a: any, b: any) =>
+      new Date(b.pubDate).valueOf() - new Date(a.pubDate).valueOf()
+  );
+---
+
+<BaseLayout>
+  <section class="intro">
+    <p class="eyebrow">Personal Notes</p>
+    <h1>写一点技术、市场和日常判断。</h1>
+    <p>
+      这里会逐步整理可复用的想法、实验记录和长一点的观察。先把地方搭好，内容慢慢长出来。
+    </p>
+  </section>
+
+  <section class="post-list" aria-label="文章列表">
+    {posts.map((post: any) => (
+      <article class="post-card">
+        <div>
+          <time datetime={new Date(post.pubDate).toISOString()}>
+            {new Date(post.pubDate).toLocaleDateString('zh-CN', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+            })}
+          </time>
+          <h2>
+            <a href={post.url}>{post.title}</a>
+          </h2>
+          <p>{post.description}</p>
+        </div>
+        <a class="read-more" href={post.url}>阅读全文</a>
+      </article>
+    ))}
+  </section>
+</BaseLayout>
